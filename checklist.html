@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
 
     <meta charset="UTF-8">
@@ -8,9 +9,14 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
+    <meta name="theme-color" content="#0b1220">
+
     <title>ForensicAR - Checklists</title>
 
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/checklist.css">
+
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
 
 </head>
 
@@ -32,63 +38,177 @@
             ← Voltar ao início
         </a>
 
-        <section class="painel">
+        <p id="mensagem-carregamento" role="status">
+            Carregando procedimentos...
+        </p>
 
-            <h2 id="titulo-modulo">
-                Módulos forenses
-            </h2>
+        <section id="erro" class="painel" hidden>
 
-            <p id="descricao-modulo"></p>
+            <h2>Erro de carregamento</h2>
 
-            <div id="lista-modulos" hidden>
+            <p id="mensagem-erro"></p>
 
-                <a class="modulo"
-                   href="?modulo=identificacao">
-                    Identificação do dispositivo
-                </a>
+            <button id="botao-tentar" class="botao-secundario">
+                Tentar novamente
+            </button>
 
-                <a class="modulo"
-                   href="?modulo=memoria">
-                    Memória RAM
-                </a>
+        </section>
 
-                <a class="modulo"
-                   href="?modulo=criptografia">
-                    Criptografia
-                </a>
+        <!-- LISTAGEM DOS MODULOS -->
 
-                <a class="modulo"
-                   href="?modulo=armazenamento">
-                    Armazenamento
-                </a>
+        <section id="selecao-modulos" hidden>
+
+            <h2>Módulos forenses</h2>
+
+            <p>Selecione o procedimento desejado.</p>
+
+            <div id="lista-modulos"></div>
+
+        </section>
+
+        <!-- CHECKLIST SELECIONADO -->
+
+        <section id="area-checklist" hidden>
+
+            <div class="painel">
+
+                <span id="numero-modulo"
+                      class="categoria">
+                </span>
+
+                <h1 id="titulo-modulo"></h1>
+
+                <p id="descricao-modulo"></p>
 
             </div>
 
+            <div id="alerta-modulo" class="alerta">
+
+                <strong>Atenção</strong>
+
+                <p id="texto-alerta"></p>
+
+            </div>
+
+            <!-- PROGRESSO -->
+
+            <section class="painel">
+
+                <h2>Progresso do procedimento</h2>
+
+                <div class="progresso-cabecalho">
+
+                    <span id="texto-progresso">
+                        0 de 0
+                    </span>
+
+                    <strong id="percentual">
+                        0%
+                    </strong>
+
+                </div>
+
+                <progress id="barra-progresso"
+                          value="0"
+                          max="100"
+                          aria-label="Progresso do checklist">
+                </progress>
+
+                <div class="resumo-estados">
+
+                    <div>
+                        <strong id="total-realizado">0</strong>
+                        <span>Realizados</span>
+                    </div>
+
+                    <div>
+                        <strong id="total-na">0</strong>
+                        <span>Não aplicáveis</span>
+                    </div>
+
+                    <div>
+                        <strong id="total-impedimento">0</strong>
+                        <span>Impedimentos</span>
+                    </div>
+
+                    <div>
+                        <strong id="total-pendente">0</strong>
+                        <span>Pendentes</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- PROCEDIMENTOS -->
+
+            <section id="lista-procedimentos"
+                     aria-label="Procedimentos técnicos">
+            </section>
+
+            <!-- RESULTADO -->
+
+            <section id="resultado-checklist"
+                     class="painel"
+                     aria-live="polite"
+                     hidden>
+
+                <h2 id="titulo-resultado"></h2>
+
+                <p id="texto-resultado"></p>
+
+            </section>
+
+            <!-- ACOES -->
+
+            <button id="reiniciar-checklist"
+                    class="botao-secundario">
+
+                Reiniciar checklist
+
+            </button>
+
+            <a href="checklist.html"
+               class="botao-secundario">
+
+                Selecionar outro módulo
+
+            </a>
+
+            <a href="ar.html"
+               class="botao-principal">
+
+                Retornar à realidade aumentada
+
+            </a>
+
         </section>
 
-        <section class="painel">
+        <footer class="rodape">
 
-            <h2>Situação do módulo</h2>
+            <p>ForensicAR v0.5.0</p>
 
             <p>
-                Checklist técnico em desenvolvimento.
+                Ferramenta acadêmica de orientação.
+                Não substitui procedimentos institucionais.
             </p>
 
             <p>
-                Os procedimentos serão fundamentados
-                nas referências normativas e científicas
-                adotadas pelo projeto.
+                Não insira dados sigilosos ou informações
+                identificáveis de casos reais.
             </p>
 
-        </section>
+            <p>
+                Nesta versão, as marcações são temporárias
+                e serão perdidas ao sair da página.
+            </p>
 
-        <a href="ar.html" class="botao-principal">
-            Iniciar realidade aumentada
-        </a>
+        </footer>
 
     </main>
 
-    <nav class="navegacao" aria-label="Navegação principal">
+    <nav class="navegacao"
+         aria-label="Navegação principal">
 
         <a href="index.html">
             <span class="nav-icone">⌂</span>
@@ -103,8 +223,10 @@
         <a href="checklist.html"
            class="ativo"
            aria-current="page">
+
             <span class="nav-icone">☷</span>
             Checklists
+
         </a>
 
         <a href="sobre.html">
@@ -117,4 +239,5 @@
     <script src="js/checklist.js"></script>
 
 </body>
+
 </html>
