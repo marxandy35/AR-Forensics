@@ -1,0 +1,266 @@
+
+{
+    "versao": "1.0.0",
+    "modulos": {
+        "identificacao": {
+            "numero": "01",
+            "titulo": "Identificação do dispositivo",
+            "descricao": "Avaliação inicial e documentação do equipamento.",
+            "cor": "#38bdf8",
+            "alerta": "Não altere o estado de funcionamento do equipamento sem avaliar as consequências para as evidências digitais.",
+            "procedimentos": [
+                {
+                    "id": "ID01",
+                    "titulo": "Verificar autorização e escopo",
+                    "orientacao": "Confirme a autorização, os limites da atividade e os dispositivos abrangidos pelo procedimento.",
+                    "criticidade": "alta",
+                    "referencia": "ISO/IEC 27037:2012 — 7.1.1.3"
+                },
+                {
+                    "id": "ID02",
+                    "titulo": "Preservar o local",
+                    "orientacao": "Avalie as condições de segurança e evite intervenções não autorizadas nos equipamentos.",
+                    "criticidade": "alta",
+                    "referencia": "ISO/IEC 27037:2012 — 6.2"
+                },
+                {
+                    "id": "ID03",
+                    "titulo": "Realizar registro fotográfico",
+                    "orientacao": "Documente a posição do equipamento, a tela, as conexões e as condições encontradas antes de qualquer intervenção.",
+                    "criticidade": "normal",
+                    "referencia": "ISO/IEC 27037:2012 — 6.6 e 7.1.1"
+                },
+                {
+                    "id": "ID04",
+                    "titulo": "Identificar o equipamento",
+                    "orientacao": "Registre fabricante, modelo, número de série, características físicas e identificadores disponíveis.",
+                    "criticidade": "normal",
+                    "referencia": "ISO/IEC 27037:2012 — 5.4.2 e 6.6"
+                },
+                {
+                    "id": "ID05",
+                    "titulo": "Identificar o estado de funcionamento",
+                    "orientacao": "Determine se o equipamento está ligado, desligado, suspenso, hibernando ou em estado indeterminado, evitando alterações desnecessárias.",
+                    "criticidade": "alta",
+                    "referencia": "ISO/IEC 27037:2012 — 7.1.1"
+                },
+                {
+                    "id": "ID06",
+                    "titulo": "Documentar conexões e periféricos",
+                    "orientacao": "Identifique cabos, portas, dispositivos USB, mídias externas, conexões de rede e fontes de alimentação.",
+                    "criticidade": "normal",
+                    "referencia": "ISO/IEC 27037:2012 — 7.1.2"
+                },
+                {
+                    "id": "ID07",
+                    "titulo": "Avaliar a volatilidade das evidências",
+                    "orientacao": "Determine a necessidade de preservar dados voláteis antes de modificar o estado do equipamento.",
+                    "criticidade": "alta",
+                    "referencia": "ISO/IEC 27037:2012 — 7.1.1.3"
+                },
+                {
+                    "id": "ID08",
+                    "titulo": "Iniciar o registro da cadeia de custódia",
+                    "orientacao": "Documente a identificação do item, o responsável, a data, o horário e as ações realizadas.",
+                    "criticidade": "alta",
+                    "referencia": "ISO/IEC 27037:2012 — 6.1 e 6.6"
+                }
+            ]
+        },
+        "memoria": {
+            "numero": "02",
+            "titulo": "Memória RAM e dados voláteis",
+            "descricao": "Avaliação e aquisição de informações voláteis em equipamentos ligados.",
+            "cor": "#22c55e",
+            "alerta": "O desligamento do equipamento pode provocar a perda irreversível dos dados voláteis.",
+            "procedimentos": [
+                {
+                    "id": "RAM01",
+                    "titulo": "Confirmar o estado do equipamento",
+                    "orientacao": "Verifique se o sistema está em funcionamento. Não ligue um equipamento desligado apenas para tentar adquirir sua memória RAM anterior.",
+                    "criticidade": "alta",
+                    "referencia": "ISO/IEC 27037:2012 — 7.1.3.1 e 7.1.3.2"
+                },
+                {
+                    "id": "RAM02",
+                    "titulo": "Avaliar a necessidade de aquisição",
+                    "orientacao": "Determine a relevância dos dados voláteis para o caso, considerando processos, conexões, sessões e possíveis chaves criptográficas.",
+                    "criticidade": "alta",
+                    "referencia": "ISO/IEC 27037:2012 — 7.1.3.1.2"
+                },
+                {
+                    "id": "RAM03",
+                    "titulo": "Avaliar riscos da intervenção",
+                    "orientacao": "Considere as alterações que a execução de ferramentas pode provocar na memória e no sistema operacional.",
+                    "criticidade": "alta",
+                    "referencia": "ISO/IEC 27037:2012 — 7.1.3.1.2"
+                },
+                {
+                    "id": "RAM04",
+                    "titulo": "Selecionar ferramenta de aquisição",
+                    "orientacao": "Utilize ferramenta confiável, validada e compatível com o sistema operacional, operada por profissional capacitado.",
+                    "criticidade": "alta",
+                    "referencia": "ISO/IEC 27037:2012 — 7.1.3.1.2"
+                },
+                {
+                    "id": "RAM05",
+                    "titulo": "Preparar a mídia de destino",
+                    "orientacao": "Utilize mídia previamente preparada, com capacidade suficiente para armazenar os dados adquiridos.",
+                    "criticidade": "normal",
+                    "referencia": "ISO/IEC 27037:2012 — 7.1.3.1.2"
+                },
+                {
+                    "id": "RAM06",
+                    "titulo": "Realizar a aquisição autorizada",
+                    "orientacao": "Execute a aquisição de memória conforme o procedimento institucional e registre as ferramentas, os horários e as alterações observadas.",
+                    "criticidade": "alta",
+                    "referencia": "ISO/IEC 27037:2012 — 7.1.3.1.2"
+                },
+                {
+                    "id": "RAM07",
+                    "titulo": "Calcular o hash do arquivo adquirido",
+                    "orientacao": "Calcule e registre o resumo criptográfico do arquivo ou contêiner resultante da aquisição, utilizando o algoritmo definido no procedimento institucional.",
+                    "criticidade": "alta",
+                    "referencia": "ISO/IEC 27037:2012 — 7.1.3.1.2"
+                },
+                {
+                    "id": "RAM08",
+                    "titulo": "Preservar os arquivos adquiridos",
+                    "orientacao": "Proteja os arquivos, os registros de aquisição e os respectivos hashes contra alterações e acessos não autorizados.",
+                    "criticidade": "alta",
+                    "referencia": "ISO/IEC 27037:2012 — 5.4.5 e 6.1"
+                }
+            ]
+        },
+        "criptografia": {
+            "numero": "03",
+            "titulo": "Criptografia de armazenamento",
+            "descricao": "Identificação de volumes criptografados e avaliação dos riscos de perda de acesso.",
+            "cor": "#f59e0b",
+            "alerta": "Não desligue ou reinicie um equipamento com suspeita de criptografia antes de avaliar os riscos de perda de acesso aos dados.",
+            "procedimentos": [
+                {
+                    "id": "CRIP01",
+                    "titulo": "Identificar indícios de criptografia",
+                    "orientacao": "Avalie a possível existência de criptografia integral de disco ou de volumes específicos.",
+                    "criticidade": "alta",
+                    "referencia": "ISO/IEC 27037:2012 — 7.1.1.3"
+                },
+                {
+                    "id": "CRIP02",
+                    "titulo": "Avaliar o estado dos volumes",
+                    "orientacao": "Determine, quando autorizado e tecnicamente possível, se os volumes estão acessíveis ou bloqueados.",
+                    "criticidade": "alta",
+                    "referencia": "ISO/IEC 27037:2012 — 7.1.2.1.2"
+                },
+                {
+                    "id": "CRIP03",
+                    "titulo": "Identificar a tecnologia utilizada",
+                    "orientacao": "Verifique a possível utilização de BitLocker, VeraCrypt ou outra tecnologia de criptografia, utilizando métodos confiáveis e documentados.",
+                    "criticidade": "normal",
+                    "referencia": "ISO/IEC 27037:2012 — 7.1.3.1.3; adaptação técnica do projeto"
+                },
+                {
+                    "id": "CRIP04",
+                    "titulo": "Avaliar a aquisição de memória RAM",
+                    "orientacao": "Considere a aquisição dos dados voláteis, pois informações relevantes para a criptografia podem estar presentes na memória.",
+                    "criticidade": "alta",
+                    "referencia": "ISO/IEC 27037:2012 — 7.1.3.1.3"
+                },
+                {
+                    "id": "CRIP05",
+                    "titulo": "Identificar meios autorizados de recuperação",
+                    "orientacao": "Verifique a disponibilidade legítima de chaves de recuperação, tokens ou outras informações necessárias à preservação do acesso. Não registre segredos nesta aplicação.",
+                    "criticidade": "alta",
+                    "referencia": "ISO/IEC 27037:2012 — 7.1.1.3"
+                },
+                {
+                    "id": "CRIP06",
+                    "titulo": "Avaliar a aquisição lógica",
+                    "orientacao": "Considere a aquisição lógica de dados acessíveis quando houver risco de perda de acesso após o desligamento.",
+                    "criticidade": "alta",
+                    "referencia": "ISO/IEC 27037:2012 — 7.1.2.1.2"
+                },
+                {
+                    "id": "CRIP07",
+                    "titulo": "Definir a estratégia de preservação",
+                    "orientacao": "Documente a decisão sobre manutenção da energia, aquisição em funcionamento ou coleta física, consultando um especialista quando necessário.",
+                    "criticidade": "alta",
+                    "referencia": "ISO/IEC 27037:2012 — 7.1.2.1.2"
+                }
+            ]
+        },
+        "armazenamento": {
+            "numero": "04",
+            "titulo": "Aquisição e preservação do armazenamento",
+            "descricao": "Identificação, aquisição e preservação de mídias de armazenamento digital.",
+            "cor": "#a855f7",
+            "alerta": "Evite alterações na mídia original. A estratégia de aquisição deve considerar o estado do equipamento, a criptografia e os dados voláteis.",
+            "procedimentos": [
+                {
+                    "id": "ARM01",
+                    "titulo": "Identificar a mídia",
+                    "orientacao": "Registre o tipo de armazenamento, fabricante, modelo, número de série, capacidade e localização.",
+                    "criticidade": "normal",
+                    "referencia": "ISO/IEC 27037:2012 — 7.1.3.5"
+                },
+                {
+                    "id": "ARM02",
+                    "titulo": "Definir o método de aquisição",
+                    "orientacao": "Determine se será realizada aquisição física, lógica ou parcial, justificando a escolha de acordo com as condições do caso.",
+                    "criticidade": "alta",
+                    "referencia": "ISO/IEC 27037:2012 — 7.1.3"
+                },
+                {
+                    "id": "ARM03",
+                    "titulo": "Avaliar proteção contra escrita",
+                    "orientacao": "Para aquisição de mídias desligadas, avalie o uso de bloqueador de escrita compatível e validado. Em aquisição em funcionamento, documente as alterações inevitáveis.",
+                    "criticidade": "alta",
+                    "referencia": "ISO/IEC 27037:2012 — 5.4.4 e 7.1.3; adaptação técnica do projeto"
+                },
+                {
+                    "id": "ARM04",
+                    "titulo": "Preparar o armazenamento de destino",
+                    "orientacao": "Verifique a capacidade, a preparação e a adequação da mídia destinada à cópia forense.",
+                    "criticidade": "normal",
+                    "referencia": "ISO/IEC 27037:2012 — 7.1.3"
+                },
+                {
+                    "id": "ARM05",
+                    "titulo": "Realizar a aquisição forense",
+                    "orientacao": "Utilize ferramenta validada e adequada à mídia. Registre a ferramenta, a versão, os parâmetros e eventuais erros de leitura.",
+                    "criticidade": "alta",
+                    "referencia": "ISO/IEC 27037:2012 — 7.1.3"
+                },
+                {
+                    "id": "ARM06",
+                    "titulo": "Verificar a integridade da aquisição",
+                    "orientacao": "Calcule e registre os hashes pertinentes. Verifique a correspondência entre origem e cópia quando tecnicamente aplicável, documentando limitações.",
+                    "criticidade": "alta",
+                    "referencia": "ISO/IEC 27037:2012 — 5.4.4; NC 21 — 7.5 no contexto de arquivos coletados"
+                },
+                {
+                    "id": "ARM07",
+                    "titulo": "Preservar a cópia principal",
+                    "orientacao": "Proteja a cópia principal verificada e produza cópias de trabalho quando aplicável.",
+                    "criticidade": "alta",
+                    "referencia": "ISO/IEC 27037:2012 — 7.1.3.1.1"
+                },
+                {
+                    "id": "ARM08",
+                    "titulo": "Acondicionar e identificar a evidência",
+                    "orientacao": "Utilize embalagem adequada à mídia, identificação individual e lacre conforme os procedimentos institucionais.",
+                    "criticidade": "alta",
+                    "referencia": "ISO/IEC 27037:2012 — 7.1.3.5; NC 21 — 7.6"
+                },
+                {
+                    "id": "ARM09",
+                    "titulo": "Atualizar a cadeia de custódia",
+                    "orientacao": "Registre os responsáveis, as transferências de custódia, os identificadores dos itens e as condições de preservação.",
+                    "criticidade": "alta",
+                    "referencia": "ISO/IEC 27037:2012 — 6.1; NC 21 — 7.6"
+                }
+            ]
+        }
+    }
+}
