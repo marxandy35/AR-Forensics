@@ -1,0 +1,299 @@
+
+[hidden] {
+    display: none !important;
+}
+
+/* Questionario */
+
+.pergunta {
+
+    min-width: 0;
+
+    margin: 0 0 18px;
+    padding: 20px;
+
+    background: #172335;
+
+    border: 1px solid #334155;
+    border-radius: 12px;
+}
+
+.pergunta legend {
+
+    padding: 0 8px;
+
+    color: #f1f5f9;
+
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.descricao-pergunta {
+
+    margin: 5px 0 15px;
+
+    color: #94a3b8;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Alternativas */
+
+.opcao {
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    min-height: 48px;
+    padding: 12px;
+
+    margin-bottom: 8px;
+
+    background: #0f1a2b;
+
+    border: 1px solid #334155;
+    border-radius: 8px;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition: border-color 0.2s,
+                background 0.2s;
+}
+
+.opcao:hover {
+
+    border-color: #38bdf8;
+}
+
+.opcao:has(input:checked) {
+
+    background: #153d58;
+
+    border-color: #38bdf8;
+}
+
+.opcao input {
+
+    flex-shrink: 0;
+
+    width: 18px;
+    height: 18px;
+
+    accent-color: #38bdf8;
+}
+
+.opcao:focus-within {
+
+    outline: 2px solid #38bdf8;
+    outline-offset: 2px;
+}
+
+/* Alertas */
+
+.aviso-decisao,
+.alerta-regra {
+
+    margin-bottom: 18px;
+
+    padding: 18px;
+
+    background: #2b2114;
+
+    border: 1px solid #92400e;
+    border-left: 4px solid #f59e0b;
+
+    border-radius: 10px;
+
+    color: #fde68a;
+}
+
+.aviso-decisao p,
+.alerta-regra p {
+
+    margin-bottom: 0;
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.alerta-regra.bloqueio {
+
+    background: #351b22;
+
+    color: #fecaca;
+
+    border-color: #991b1b;
+
+    border-left-color: #ef4444;
+}
+
+.alerta-regra h3 {
+
+    margin: 0 0 10px;
+
+    font-size: 16px;
+}
+
+.referencia-regra {
+
+    display: block;
+
+    margin-top: 12px;
+
+    color: #cbd5e1;
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* Botoes */
+
+.botao-avaliar {
+
+    width: 100%;
+
+    border: none;
+
+    font-size: 15px;
+
+    cursor: pointer;
+}
+
+.botao-secundario {
+
+    display: block;
+
+    width: 100%;
+
+    padding: 14px;
+
+    margin-top: 12px;
+
+    background: #172335;
+
+    color: #f1f5f9;
+
+    border: 1px solid #475569;
+    border-radius: 8px;
+
+    font-size: 14px;
+
+    cursor: pointer;
+}
+
+/* Resultado */
+
+#resultado {
+
+    margin-top: 30px;
+}
+
+#painel-resultado[data-estado="bloqueado"] {
+
+    border-color: #ef4444;
+}
+
+#painel-resultado[data-estado="bloqueado"] h2 {
+
+    color: #fca5a5;
+}
+
+#painel-resultado[data-estado="orientado"] {
+
+    border-color: #38bdf8;
+}
+
+/* Recomendacoes */
+
+.recomendacao {
+
+    margin-bottom: 15px;
+    padding: 20px;
+
+    background: #172335;
+
+    border: 1px solid #334155;
+    border-left: 4px solid #38bdf8;
+
+    border-radius: 10px;
+}
+
+.recomendacao h3 {
+
+    margin: 0 0 12px;
+
+    color: #f1f5f9;
+
+    font-size: 18px;
+}
+
+.recomendacao p {
+
+    color: #cbd5e1;
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.ordem-modulo {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #38bdf8;
+
+    font-size: 11px;
+
+    font-weight: bold;
+}
+
+/* Rastreabilidade */
+
+#rastreabilidade {
+
+    margin-top: 20px;
+}
+
+#rastreabilidade summary {
+
+    cursor: pointer;
+
+    color: #38bdf8;
+
+    font-weight: bold;
+}
+
+.regra-aplicada {
+
+    margin-top: 15px;
+    padding: 12px;
+
+    background: #0f1a2b;
+
+    border-radius: 8px;
+
+    color: #cbd5e1;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.regra-aplicada strong {
+
+    display: block;
+
+    margin-bottom: 6px;
+}
+
+/* Navegacao */
+
+.navegacao a {
+
+    font-size: 10px;
+}

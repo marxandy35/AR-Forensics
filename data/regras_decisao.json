@@ -1,0 +1,295 @@
+
+{
+    "versao": "1.0.0",
+
+    "perguntas": [
+        {
+            "id": "autorizacao",
+            "titulo": "Existe autorização para o procedimento?",
+            "descricao": "Confirme a autorização e os limites da atividade.",
+            "opcoes": [
+                {
+                    "valor": "sim",
+                    "texto": "Sim, autorização confirmada"
+                },
+                {
+                    "valor": "nao",
+                    "texto": "Não existe autorização"
+                },
+                {
+                    "valor": "incerto",
+                    "texto": "Autorização não confirmada"
+                }
+            ]
+        },
+        {
+            "id": "energia",
+            "titulo": "Qual é o estado do equipamento?",
+            "descricao": "Considere o estado encontrado antes de qualquer intervenção.",
+            "opcoes": [
+                {
+                    "valor": "ligado",
+                    "texto": "Ligado"
+                },
+                {
+                    "valor": "desligado",
+                    "texto": "Desligado"
+                },
+                {
+                    "valor": "suspenso",
+                    "texto": "Suspenso ou hibernando"
+                },
+                {
+                    "valor": "indeterminado",
+                    "texto": "Estado indeterminado"
+                }
+            ]
+        },
+        {
+            "id": "criticidade",
+            "titulo": "O equipamento executa serviços críticos?",
+            "descricao": "Avalie os possíveis impactos de uma intervenção.",
+            "opcoes": [
+                {
+                    "valor": "sim",
+                    "texto": "Sim"
+                },
+                {
+                    "valor": "nao",
+                    "texto": "Não"
+                },
+                {
+                    "valor": "incerto",
+                    "texto": "Não foi possível determinar"
+                }
+            ]
+        },
+        {
+            "id": "criptografia",
+            "titulo": "Existe criptografia ou suspeita de criptografia?",
+            "descricao": "Considere BitLocker, VeraCrypt e outras tecnologias.",
+            "opcoes": [
+                {
+                    "valor": "sim",
+                    "texto": "Sim"
+                },
+                {
+                    "valor": "nao",
+                    "texto": "Não foram identificados indícios"
+                },
+                {
+                    "valor": "incerto",
+                    "texto": "Desconhecido"
+                }
+            ]
+        },
+        {
+            "id": "volatilidade",
+            "titulo": "Os dados voláteis podem ser relevantes?",
+            "descricao": "Considere memória RAM, processos, sessões e conexões.",
+            "condicao": {
+                "energia": ["ligado"]
+            },
+            "opcoes": [
+                {
+                    "valor": "sim",
+                    "texto": "Sim"
+                },
+                {
+                    "valor": "nao",
+                    "texto": "Não, após avaliação técnica"
+                },
+                {
+                    "valor": "incerto",
+                    "texto": "Ainda não determinado"
+                }
+            ]
+        },
+        {
+            "id": "recursos",
+            "titulo": "Existem recursos técnicos adequados?",
+            "descricao": "Considere pessoal capacitado, ferramentas validadas e mídias de destino.",
+            "opcoes": [
+                {
+                    "valor": "sim",
+                    "texto": "Sim, recursos disponíveis"
+                },
+                {
+                    "valor": "nao",
+                    "texto": "Recursos insuficientes"
+                },
+                {
+                    "valor": "incerto",
+                    "texto": "Ainda não avaliados"
+                }
+            ]
+        }
+    ],
+
+    "regras": [
+        {
+            "id": "RD01",
+            "tipo": "bloqueio",
+            "prioridade": 100,
+            "condicoes": {
+                "autorizacao": ["nao", "incerto"]
+            },
+            "titulo": "Autorização não confirmada",
+            "mensagem": "Não realize intervenções ou aquisições sem confirmar a autorização e o escopo aplicável.",
+            "referencia": "ISO/IEC 27037:2012 — 7.1.1.3"
+        },
+        {
+            "id": "RD02",
+            "tipo": "bloqueio",
+            "prioridade": 95,
+            "condicoes": {
+                "energia": ["suspenso", "indeterminado"]
+            },
+            "titulo": "Estado do equipamento indeterminado",
+            "mensagem": "Preserve o estado encontrado. Não pressione botões ou altere a alimentação apenas para determinar o estado. Solicite avaliação especializada.",
+            "referencia": "ISO/IEC 27037:2012 — 7.1.1 e 7.1.2; adaptação do projeto"
+        },
+        {
+            "id": "RD03",
+            "tipo": "bloqueio",
+            "prioridade": 90,
+            "condicoes": {
+                "criticidade": ["sim", "incerto"]
+            },
+            "titulo": "Possível equipamento crítico",
+            "mensagem": "Avalie os impactos operacionais com os responsáveis pelo sistema. Não interrompa serviços críticos sem planejamento e autorização.",
+            "referencia": "ISO/IEC 27037:2012 — 7.1.3.3 e 7.1.3.4"
+        },
+        {
+            "id": "RD04",
+            "tipo": "bloqueio",
+            "prioridade": 85,
+            "condicoes": {
+                "recursos": ["nao", "incerto"]
+            },
+            "titulo": "Recursos técnicos insuficientes",
+            "mensagem": "Não inicie uma aquisição sem os recursos necessários. Preserve o equipamento e solicite apoio técnico.",
+            "referencia": "ISO/IEC 27037:2012 — 7.1.1.3 e 6.4"
+        },
+        {
+            "id": "RD05",
+            "tipo": "alerta",
+            "prioridade": 80,
+            "condicoes": {
+                "energia": ["ligado"]
+            },
+            "titulo": "Equipamento ligado",
+            "mensagem": "Evite alterar o estado de energia antes de avaliar a volatilidade, a criptografia e as consequências da intervenção.",
+            "referencia": "ISO/IEC 27037:2012 — 7.1.2.1"
+        },
+        {
+            "id": "RD06",
+            "tipo": "alerta",
+            "prioridade": 80,
+            "condicoes": {
+                "energia": ["desligado"]
+            },
+            "titulo": "Equipamento desligado",
+            "mensagem": "Preserve o estado desligado. Não inicialize o equipamento apenas para uma avaliação de rotina.",
+            "referencia": "ISO/IEC 27037:2012 — 7.1.2.2 e 7.1.3.2; adaptação do projeto"
+        },
+        {
+            "id": "RD07",
+            "tipo": "alerta",
+            "prioridade": 75,
+            "condicoes": {
+                "energia": ["ligado"],
+                "criptografia": ["sim", "incerto"]
+            },
+            "titulo": "Risco de perda de acesso aos dados",
+            "mensagem": "O desligamento pode comprometer o acesso a volumes criptografados. Avalie a aquisição em funcionamento e a disponibilidade de meios autorizados de recuperação.",
+            "referencia": "ISO/IEC 27037:2012 — 7.1.2.1.2 e 7.1.3.1.3"
+        },
+        {
+            "id": "RD08",
+            "tipo": "alerta",
+            "prioridade": 70,
+            "condicoes": {
+                "energia": ["ligado"],
+                "volatilidade": ["sim", "incerto"]
+            },
+            "titulo": "Dados potencialmente voláteis",
+            "mensagem": "Avalie a necessidade de aquisição dos dados voláteis antes de alterar o estado do equipamento.",
+            "referencia": "ISO/IEC 27037:2012 — 7.1.3.1.2"
+        },
+        {
+            "id": "RD09",
+            "tipo": "recomendacao",
+            "prioridade": 10,
+            "condicoes": {
+                "autorizacao": ["sim"]
+            },
+            "modulo": "identificacao",
+            "titulo": "Identificação do dispositivo",
+            "mensagem": "Realize a avaliação inicial, documente o equipamento e estabeleça os registros de custódia.",
+            "referencia": "ISO/IEC 27037:2012 — 5.4.2, 6.1 e 6.6"
+        },
+        {
+            "id": "RD10",
+            "tipo": "recomendacao",
+            "prioridade": 20,
+            "condicoes": {
+                "energia": ["ligado"],
+                "volatilidade": ["sim", "incerto"]
+            },
+            "modulo": "memoria",
+            "titulo": "Memória RAM e dados voláteis",
+            "mensagem": "Avalie a necessidade e a viabilidade da aquisição autorizada de dados voláteis.",
+            "referencia": "ISO/IEC 27037:2012 — 7.1.3.1.2"
+        },
+        {
+            "id": "RD11",
+            "tipo": "recomendacao",
+            "prioridade": 20,
+            "condicoes": {
+                "energia": ["ligado"],
+                "criptografia": ["sim", "incerto"]
+            },
+            "modulo": "memoria",
+            "titulo": "Memória RAM e dados voláteis",
+            "mensagem": "Considere a possível presença de informações criptográficas relevantes na memória.",
+            "referencia": "ISO/IEC 27037:2012 — 7.1.3.1.3"
+        },
+        {
+            "id": "RD12",
+            "tipo": "recomendacao",
+            "prioridade": 30,
+            "condicoes": {
+                "criptografia": ["sim", "incerto"]
+            },
+            "modulo": "criptografia",
+            "titulo": "Criptografia",
+            "mensagem": "Avalie a proteção criptográfica e a estratégia de preservação do acesso, sem alterar indevidamente o estado do dispositivo.",
+            "referencia": "ISO/IEC 27037:2012 — 7.1.1.3 e 7.1.3.1.3"
+        },
+        {
+            "id": "RD13",
+            "tipo": "recomendacao",
+            "prioridade": 40,
+            "condicoes": {
+                "energia": ["ligado"]
+            },
+            "modulo": "armazenamento",
+            "titulo": "Armazenamento",
+            "mensagem": "Planeje a aquisição de dados não voláteis após avaliar os riscos associados à memória e à criptografia.",
+            "referencia": "ISO/IEC 27037:2012 — 7.1.3.1"
+        },
+        {
+            "id": "RD14",
+            "tipo": "recomendacao",
+            "prioridade": 40,
+            "condicoes": {
+                "energia": ["desligado"]
+            },
+            "modulo": "armazenamento",
+            "titulo": "Armazenamento",
+            "mensagem": "Avalie a coleta física ou a aquisição forense da mídia, preservando o estado desligado.",
+            "referencia": "ISO/IEC 27037:2012 — 7.1.2.2 e 7.1.3.2"
+        }
+    ]
+}
