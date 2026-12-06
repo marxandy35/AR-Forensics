@@ -13,9 +13,11 @@
 
     <title>ForensicAR - Realidade Aumentada</title>
 
+    <!-- A-Frame -->
     <script src="https://aframe.io/releases/1.6.0/aframe.min.js">
     </script>
 
+    <!-- AR.js -->
     <script src="https://raw.githack.com/AR-js-org/AR.js/3.4.7/aframe/build/aframe-ar.js">
     </script>
 
@@ -24,6 +26,8 @@
 </head>
 
 <body>
+
+    <!-- PAINEL SUPERIOR -->
 
     <header id="painel">
 
@@ -48,6 +52,8 @@
         </div>
 
     </header>
+
+    <!-- PAINEL DE ORIENTACAO -->
 
     <section id="orientacao">
 
@@ -78,6 +84,8 @@
 
     </section>
 
+    <!-- AMBIENTE DE REALIDADE AUMENTADA -->
+
     <a-scene
         embedded
         vr-mode-ui="enabled: false"
@@ -86,7 +94,50 @@
               debugUIEnabled: false;
               patternRatio: 0.50;">
 
-        <!-- Identificação -->
+        <!-- CARREGAMENTO DOS MODELOS 3D -->
+
+        <a-assets timeout="20000">
+
+            <a-asset-item
+                id="modelo-computador"
+                src="assets/models/computador.glb">
+            </a-asset-item>
+
+            <a-asset-item
+                id="modelo-memoria"
+                src="assets/models/memoria.glb">
+            </a-asset-item>
+
+            <a-asset-item
+                id="modelo-criptografia"
+                src="assets/models/criptografia.glb">
+            </a-asset-item>
+
+            <a-asset-item
+                id="modelo-armazenamento"
+                src="assets/models/armazenamento.glb">
+            </a-asset-item>
+
+        </a-assets>
+
+        <!-- ILUMINACAO -->
+
+        <a-entity
+            light="type: ambient;
+                   intensity: 1.5;
+                   color: #ffffff">
+        </a-entity>
+
+        <a-entity
+            light="type: directional;
+                   intensity: 2;
+                   color: #ffffff"
+            position="1 3 2">
+        </a-entity>
+
+        <!-- ================================= -->
+        <!-- MODULO 01 - IDENTIFICACAO          -->
+        <!-- ================================= -->
 
         <a-marker
             id="marcador-identificacao"
@@ -100,17 +151,19 @@
             smoothTolerance="0.01"
             smoothThreshold="2">
 
-            <a-box
-                position="0 0.5 0"
-                color="#38bdf8"
-                width="1"
-                height="1"
-                depth="0.3">
-            </a-box>
+            <a-entity
+                id="objeto-computador"
+                gltf-model="#modelo-computador"
+                position="0 0 0"
+                rotation="0 0 0"
+                scale="0.8 0.8 0.8">
+            </a-entity>
 
         </a-marker>
 
-        <!-- Memória RAM -->
+        <!-- ================================= -->
+        <!-- MODULO 02 - MEMORIA RAM            -->
+        <!-- ================================= -->
 
         <a-marker
             id="marcador-memoria"
@@ -124,17 +177,19 @@
             smoothTolerance="0.01"
             smoothThreshold="2">
 
-            <a-box
-                position="0 0.3 0"
-                color="#22c55e"
-                width="1.3"
-                height="0.6"
-                depth="0.15">
-            </a-box>
+            <a-entity
+                id="objeto-memoria"
+                gltf-model="#modelo-memoria"
+                position="0 0 0"
+                rotation="0 0 0"
+                scale="0.8 0.8 0.8">
+            </a-entity>
 
         </a-marker>
 
-        <!-- Criptografia -->
+        <!-- ================================= -->
+        <!-- MODULO 03 - CRIPTOGRAFIA            -->
+        <!-- ================================= -->
 
         <a-marker
             id="marcador-criptografia"
@@ -148,15 +203,19 @@
             smoothTolerance="0.01"
             smoothThreshold="2">
 
-            <a-sphere
-                position="0 0.5 0"
-                radius="0.5"
-                color="#f59e0b">
-            </a-sphere>
+            <a-entity
+                id="objeto-criptografia"
+                gltf-model="#modelo-criptografia"
+                position="0 0 0"
+                rotation="0 0 0"
+                scale="0.8 0.8 0.8">
+            </a-entity>
 
         </a-marker>
 
-        <!-- Armazenamento -->
+        <!-- ================================= -->
+        <!-- MODULO 04 - ARMAZENAMENTO          -->
+        <!-- ================================= -->
 
         <a-marker
             id="marcador-armazenamento"
@@ -170,18 +229,23 @@
             smoothTolerance="0.01"
             smoothThreshold="2">
 
-            <a-cylinder
-                position="0 0.2 0"
-                radius="0.6"
-                height="0.4"
-                color="#a855f7">
-            </a-cylinder>
+            <a-entity
+                id="objeto-armazenamento"
+                gltf-model="#modelo-armazenamento"
+                position="0 0 0"
+                rotation="0 0 0"
+                scale="0.8 0.8 0.8">
+            </a-entity>
 
         </a-marker>
+
+        <!-- CAMERA -->
 
         <a-entity camera></a-entity>
 
     </a-scene>
+
+    <!-- SCRIPTS DO FORENSICAR -->
 
     <script src="js/markers.js"></script>
     <script src="js/ar.js"></script>
