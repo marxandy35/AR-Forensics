@@ -7,50 +7,149 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>ForensicAR - Protótipo 0.1</title>
+    <meta name="theme-color" content="#0b1220">
 
-    <!-- A-Frame -->
-    <script src="https://aframe.io/releases/1.6.0/aframe.min.js">
-    </script>
+    <meta name="description"
+          content="ForensicAR - Realidade Aumentada Aplicada à Coleta de Evidências Digitais">
 
-    <!-- AR.js -->
-    <script src="https://raw.githack.com/AR-js-org/AR.js/3.4.7/aframe/build/aframe-ar.js">
-    </script>
+    <title>ForensicAR</title>
 
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-    <div id="painel">
-        <h1>ForensicAR</h1>
-        <p id="status">Aguardando marcador...</p>
-    </div>
+    <header class="cabecalho">
+        <div class="logo">
+            Forensic<span>AR</span>
+        </div>
 
-    <a-scene
-        embedded
-        vr-mode-ui="enabled: false"
-        arjs="sourceType: webcam; debugUIEnabled: false;">
+        <p>Realidade Aumentada Forense</p>
+    </header>
 
-        <a-marker
-            id="marcador-hiro"
-            preset="hiro"
-            emitevents="true">
+    <main class="container">
 
-            <a-box
-                position="0 0.5 0"
-                rotation="0 45 0"
-                color="#00aaff"
-                width="1"
-                height="1"
-                depth="1">
-            </a-box>
+        <section class="hero">
 
-        </a-marker>
+            <span class="categoria">
+                ASSISTENTE DE COLETA FORENSE
+            </span>
 
-        <a-entity camera></a-entity>
+            <h1>
+                Identifique.<br>
+                Colete. Preserve.
+            </h1>
 
-    </a-scene>
+            <p>
+                Orientações técnicas para identificação,
+                coleta e preservação de evidências digitais.
+            </p>
+
+            <a href="ar.html" class="botao-principal">
+                Iniciar realidade aumentada
+            </a>
+
+        </section>
+
+        <section class="modulos">
+
+            <h2>Módulos forenses</h2>
+
+            <a href="checklist.html?modulo=identificacao"
+               class="modulo">
+
+                <div class="modulo-icone">01</div>
+
+                <div class="modulo-texto">
+                    <h3>Identificação</h3>
+                    <p>Avaliação inicial do dispositivo</p>
+                </div>
+
+                <span class="seta">›</span>
+
+            </a>
+
+            <a href="checklist.html?modulo=memoria"
+               class="modulo">
+
+                <div class="modulo-icone">02</div>
+
+                <div class="modulo-texto">
+                    <h3>Memória RAM</h3>
+                    <p>Preservação dos dados voláteis</p>
+                </div>
+
+                <span class="seta">›</span>
+
+            </a>
+
+            <a href="checklist.html?modulo=criptografia"
+               class="modulo">
+
+                <div class="modulo-icone">03</div>
+
+                <div class="modulo-texto">
+                    <h3>Criptografia</h3>
+                    <p>Verificação do BitLocker</p>
+                </div>
+
+                <span class="seta">›</span>
+
+            </a>
+
+            <a href="checklist.html?modulo=armazenamento"
+               class="modulo">
+
+                <div class="modulo-icone">04</div>
+
+                <div class="modulo-texto">
+                    <h3>Armazenamento</h3>
+                    <p>Aquisição e preservação</p>
+                </div>
+
+                <span class="seta">›</span>
+
+            </a>
+
+        </section>
+
+        <footer class="rodape">
+
+            <p>ABNT NBR ISO/IEC 27037:2013</p>
+
+            <p>
+                Instituto Federal de Brasília
+                <br>
+                Projeto acadêmico · <span id="versao">v0.2.0</span>
+            </p>
+
+        </footer>
+
+    </main>
+
+    <nav class="navegacao" aria-label="Navegação principal">
+
+        <a href="index.html" class="ativo" aria-current="page">
+            <span class="nav-icone">⌂</span>
+            Início
+        </a>
+
+        <a href="ar.html">
+            <span class="nav-icone">◎</span>
+            Câmera
+        </a>
+
+        <a href="checklist.html">
+            <span class="nav-icone">☷</span>
+            Checklists
+        </a>
+
+        <a href="sobre.html">
+            <span class="nav-icone">ⓘ</span>
+            Sobre
+        </a>
+
+    </nav>
 
     <script src="js/app.js"></script>
 
