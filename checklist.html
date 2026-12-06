@@ -9,135 +9,71 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <meta name="theme-color"
-          content="#0b1220">
-
-    <meta name="description"
-          content="ForensicAR - Checklists de procedimentos forenses">
+    <meta name="theme-color" content="#0b1220">
 
     <title>ForensicAR - Checklists</title>
 
-    <link rel="stylesheet"
-          href="css/style.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/checklist.css">
 
-    <link rel="stylesheet"
-          href="css/checklist.css">
-
-    <link rel="icon"
-          type="image/x-icon"
-          href="favicon.ico">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
 
 </head>
 
 <body>
 
-    <!-- CABECALHO -->
-
     <header class="cabecalho">
 
         <div class="logo">
-
             Forensic<span>AR</span>
-
         </div>
 
         <p>Procedimentos forenses</p>
 
     </header>
 
-    <!-- CONTEUDO PRINCIPAL -->
-
     <main class="container">
 
-        <a href="index.html"
-           class="voltar">
-
+        <a href="index.html" class="voltar">
             ← Voltar ao início
-
         </a>
 
-        <!-- CARREGAMENTO DOS PROCEDIMENTOS -->
-
-        <p id="mensagem-carregamento"
-           role="status">
-
+        <p id="mensagem-carregamento" role="status">
             Carregando procedimentos...
-
         </p>
 
-        <!-- TRATAMENTO DE ERROS -->
-
-        <section id="erro"
-                 class="painel"
-                 hidden>
+        <section id="erro" class="painel" hidden>
 
             <h2>Erro de carregamento</h2>
 
             <p id="mensagem-erro"></p>
 
-            <button id="botao-tentar"
-                    class="botao-secundario"
-                    type="button">
-
+            <button id="botao-tentar" class="botao-secundario">
                 Tentar novamente
-
             </button>
 
         </section>
 
         <!-- LISTAGEM DOS MODULOS -->
 
-        <section id="selecao-modulos"
-                 hidden>
+        <section id="selecao-modulos" hidden>
 
             <h2>Módulos forenses</h2>
 
-            <p>
-
-                Selecione o procedimento desejado.
-
-            </p>
+            <p>Selecione o procedimento desejado.</p>
 
             <div id="lista-modulos"></div>
-
-            <!-- ACESSO AO MOTOR DE DECISAO -->
-
-            <section class="painel">
-
-                <h2>Não sabe qual módulo utilizar?</h2>
-
-                <p>
-
-                    Utilize o assistente de decisão
-                    para avaliar as condições encontradas
-                    e identificar os módulos forenses
-                    recomendados.
-
-                </p>
-
-                <a href="decisao.html"
-                   class="botao-principal">
-
-                    Iniciar avaliação forense
-
-                </a>
-
-            </section>
 
         </section>
 
         <!-- CHECKLIST SELECIONADO -->
 
-        <section id="area-checklist"
-                 hidden>
-
-            <!-- IDENTIFICACAO DO MODULO -->
+        <section id="area-checklist" hidden>
 
             <div class="painel">
 
                 <span id="numero-modulo"
                       class="categoria">
-
                 </span>
 
                 <h1 id="titulo-modulo"></h1>
@@ -146,10 +82,7 @@
 
             </div>
 
-            <!-- ALERTA TECNICO -->
-
-            <div id="alerta-modulo"
-                 class="alerta">
+            <div id="alerta-modulo" class="alerta">
 
                 <strong>Atenção</strong>
 
@@ -157,7 +90,7 @@
 
             </div>
 
-            <!-- PROGRESSO DO CHECKLIST -->
+            <!-- PROGRESSO -->
 
             <section class="painel">
 
@@ -166,92 +99,54 @@
                 <div class="progresso-cabecalho">
 
                     <span id="texto-progresso">
-
                         0 de 0
-
                     </span>
 
                     <strong id="percentual">
-
                         0%
-
                     </strong>
 
                 </div>
-
-                <!-- BARRA DE PROGRESSO -->
 
                 <progress id="barra-progresso"
                           value="0"
                           max="100"
                           aria-label="Progresso do checklist">
-
                 </progress>
-
-                <!-- INDICADORES DE ESTADO -->
 
                 <div class="resumo-estados">
 
                     <div>
-
-                        <strong id="total-realizado">
-
-                            0
-
-                        </strong>
-
+                        <strong id="total-realizado">0</strong>
                         <span>Realizados</span>
-
                     </div>
 
                     <div>
-
-                        <strong id="total-na">
-
-                            0
-
-                        </strong>
-
+                        <strong id="total-na">0</strong>
                         <span>Não aplicáveis</span>
-
                     </div>
 
                     <div>
-
-                        <strong id="total-impedimento">
-
-                            0
-
-                        </strong>
-
+                        <strong id="total-impedimento">0</strong>
                         <span>Impedimentos</span>
-
                     </div>
 
                     <div>
-
-                        <strong id="total-pendente">
-
-                            0
-
-                        </strong>
-
+                        <strong id="total-pendente">0</strong>
                         <span>Pendentes</span>
-
                     </div>
 
                 </div>
 
             </section>
 
-            <!-- PROCEDIMENTOS CARREGADOS DO JSON -->
+            <!-- PROCEDIMENTOS -->
 
             <section id="lista-procedimentos"
                      aria-label="Procedimentos técnicos">
-
             </section>
 
-            <!-- RESULTADO DA AVALIACAO -->
+            <!-- RESULTADO -->
 
             <section id="resultado-checklist"
                      class="painel"
@@ -264,11 +159,10 @@
 
             </section>
 
-            <!-- ACOES DO CHECKLIST -->
+            <!-- ACOES -->
 
             <button id="reiniciar-checklist"
-                    class="botao-secundario"
-                    type="button">
+                    class="botao-secundario">
 
                 Reiniciar checklist
 
@@ -281,17 +175,6 @@
 
             </a>
 
-            <!-- INTEGRACAO COM MOTOR DE DECISAO -->
-
-            <a href="decisao.html"
-               class="botao-secundario">
-
-                Avaliar cenário forense
-
-            </a>
-
-            <!-- INTEGRACAO COM REALIDADE AUMENTADA -->
-
             <a href="ar.html"
                class="botao-principal">
 
@@ -301,65 +184,40 @@
 
         </section>
 
-        <!-- RODAPE -->
-
         <footer class="rodape">
 
-            <p>ForensicAR v0.6.0</p>
+            <p>ForensicAR v0.5.0</p>
 
             <p>
-
                 Ferramenta acadêmica de orientação.
                 Não substitui procedimentos institucionais.
-
             </p>
 
             <p>
-
                 Não insira dados sigilosos ou informações
                 identificáveis de casos reais.
-
             </p>
 
             <p>
-
-                Nesta versão, as marcações e justificativas
-                são temporárias e serão perdidas
-                ao sair ou atualizar a página.
-
+                Nesta versão, as marcações são temporárias
+                e serão perdidas ao sair da página.
             </p>
 
         </footer>
 
     </main>
 
-    <!-- MENU DE NAVEGACAO -->
-
     <nav class="navegacao"
          aria-label="Navegação principal">
 
         <a href="index.html">
-
             <span class="nav-icone">⌂</span>
-
             Início
-
         </a>
 
         <a href="ar.html">
-
             <span class="nav-icone">◎</span>
-
             Câmera
-
-        </a>
-
-        <a href="decisao.html">
-
-            <span class="nav-icone">◇</span>
-
-            Decisão
-
         </a>
 
         <a href="checklist.html"
@@ -367,22 +225,16 @@
            aria-current="page">
 
             <span class="nav-icone">☷</span>
-
             Checklists
 
         </a>
 
         <a href="sobre.html">
-
             <span class="nav-icone">ⓘ</span>
-
             Sobre
-
         </a>
 
     </nav>
-
-    <!-- MOTOR DOS CHECKLISTS -->
 
     <script src="js/checklist.js"></script>
 
