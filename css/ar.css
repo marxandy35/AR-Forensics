@@ -1,8 +1,8 @@
 
-/* ============================================= */
-/* FORENSICAR - REALIDADE AUMENTADA RESPONSIVA     */
-/* Versao 0.5.1                                 */
-/* ============================================= */
+/* ========================================= */
+/* FORENSICAR - INTERFACE AR RESPONSIVA       */
+/* Revisao 0.5.1.3                           */
+/* ========================================= */
 
 :root {
     --fundo: #0b1220;
@@ -22,48 +22,62 @@
     display: none !important;
 }
 
-/* ============================================= */
-/* DOCUMENTO                                     */
-/* ============================================= */
+/* DOCUMENTO */
 
-html {
-    width: 100%;
-    height: 100%;
-
-    margin: 0;
-    padding: 0;
-
-    overflow: hidden;
-
-    -webkit-text-size-adjust: 100%;
-}
-
+html,
 body {
     margin: 0;
     padding: 0;
 
     overflow: hidden;
 
-    background: #000;
+    background: transparent;
 
     font-family: Arial, Helvetica, sans-serif;
 
     color: var(--texto);
+
+    -webkit-text-size-adjust: 100%;
 }
 
-/* ============================================= */
-/* CAMADA DA INTERFACE                            */
-/* ============================================= */
+/* CAMADA DA INTERFACE */
 
 #interface-ar {
     position: fixed;
 
-    inset: 0;
+    top: 0;
+    left: 0;
 
-    width: 100%;
+    width: var(--largura-tela, 100vw);
+    height: var(--altura-tela, 100vh);
 
-    height: 100vh;
-    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    padding-top: max(
+        10px,
+        env(safe-area-inset-top, 0px)
+    );
+
+    padding-bottom: max(
+        10px,
+        env(safe-area-inset-bottom, 0px)
+    );
+
+    padding-left: max(
+        10px,
+        env(safe-area-inset-left, 0px)
+    );
+
+    padding-right: max(
+        10px,
+        env(safe-area-inset-right, 0px)
+    );
 
     z-index: 10000;
 
@@ -72,40 +86,33 @@ body {
     overflow: hidden;
 }
 
-/* ============================================= */
-/* PAINEL SUPERIOR                               */
-/* ============================================= */
+/* PAINEIS */
 
-#painel {
-    position: absolute;
+#painel,
+#orientacao {
+    position: relative;
 
-    top: max(
-        10px,
-        env(safe-area-inset-top, 0px)
-    );
-
-    left: max(
-        10px,
-        env(safe-area-inset-left, 0px)
-    );
-
-    right: max(
-        10px,
-        env(safe-area-inset-right, 0px)
-    );
-
-    width: auto;
+    width: 100%;
     max-width: 650px;
+    min-width: 0;
 
-    margin: 0 auto;
+    margin: 0;
     padding: 12px;
 
     background: rgba(11, 18, 32, 0.94);
 
     border: 1px solid var(--borda);
-    border-radius: 12px;
+    border-radius: 10px;
 
     pointer-events: auto;
+
+    overflow-wrap: break-word;
+}
+
+/* PAINEL SUPERIOR */
+
+#painel {
+    flex-shrink: 0;
 }
 
 .cabecalho-ar {
@@ -122,7 +129,7 @@ body {
 
     margin: 0;
 
-    font-size: clamp(18px, 5vw, 25px);
+    font-size: 22px;
     line-height: 1.2;
 }
 
@@ -138,11 +145,12 @@ body {
 
     flex-shrink: 0;
 
+    min-width: 55px;
     min-height: 44px;
 
-    padding: 8px 16px;
+    padding: 8px 14px;
 
-    color: white;
+    color: #ffffff;
     background: #334155;
 
     border-radius: 7px;
@@ -151,28 +159,24 @@ body {
     font-size: 14px;
 }
 
-/* ============================================= */
-/* ESTADO DE RASTREAMENTO                        */
-/* ============================================= */
+/* RASTREAMENTO */
 
 #rastreamento {
     display: flex;
-
     align-items: center;
 
     gap: 8px;
     margin-top: 8px;
 
     font-size: 12px;
-
     color: var(--secundario);
 }
 
 .indicador {
+    flex-shrink: 0;
+
     width: 9px;
     height: 9px;
-
-    flex-shrink: 0;
 
     background: var(--secundario);
 
@@ -182,16 +186,17 @@ body {
 #status {
     min-width: 0;
 
-    overflow-wrap: anywhere;
-
     line-height: 1.4;
+
+    overflow-wrap: anywhere;
 }
 
 #rastreamento[data-estado="identificado"] {
     color: var(--sucesso);
 }
 
-#rastreamento[data-estado="identificado"] .indicador {
+#rastreamento[data-estado="identificado"]
+.indicador {
     background: var(--sucesso);
 }
 
@@ -199,64 +204,33 @@ body {
     color: var(--alerta);
 }
 
-#rastreamento[data-estado="perdido"] .indicador {
+#rastreamento[data-estado="perdido"]
+.indicador {
     background: var(--alerta);
 }
 
-/* ============================================= */
-/* PAINEL INFERIOR                               */
-/* ============================================= */
+/* PAINEL INFERIOR */
 
 #orientacao {
-    position: absolute;
+    flex-shrink: 1;
 
-    bottom: max(
-        10px,
-        env(safe-area-inset-bottom, 0px)
-    );
-
-    left: max(
-        10px,
-        env(safe-area-inset-left, 0px)
-    );
-
-    right: max(
-        10px,
-        env(safe-area-inset-right, 0px)
-    );
-
-    width: auto;
-    max-width: 650px;
-
-    max-height: 35vh;
-    max-height: 35dvh;
-
-    margin: 0 auto;
-    padding: 14px;
-
-    background: rgba(11, 18, 32, 0.94);
-
-    border: 1px solid var(--borda);
-    border-radius: 12px;
+    min-height: 0;
+    max-height: 40%;
 
     overflow-y: auto;
-    overflow-wrap: anywhere;
 
     overscroll-behavior: contain;
 
     -webkit-overflow-scrolling: touch;
-
-    pointer-events: auto;
 }
 
 #orientacao h2 {
     margin: 0 0 8px;
 
-    font-size: clamp(16px, 4vw, 20px);
-
-    line-height: 1.3;
-
     color: var(--primaria);
+
+    font-size: 18px;
+    line-height: 1.3;
 }
 
 #orientacao p {
@@ -268,9 +242,7 @@ body {
     line-height: 1.5;
 }
 
-/* ============================================= */
-/* BOTOES                                        */
-/* ============================================= */
+/* BOTOES */
 
 .botao-principal {
     display: flex;
@@ -284,7 +256,7 @@ body {
     padding: 10px;
 
     background: #0369a1;
-    color: white;
+    color: #ffffff;
 
     border-radius: 8px;
 
@@ -323,48 +295,9 @@ button:focus-visible {
     outline-offset: 3px;
 }
 
-/* ============================================= */
-/* SMARTPHONES                                   */
-/* ============================================= */
+/* TELAS PEQUENAS */
 
-@media screen and (max-width: 600px) {
-
-    #painel {
-        padding: 9px 12px;
-    }
-
-    .cabecalho-ar h1 {
-        font-size: 21px;
-    }
-
-    .botao-voltar {
-        padding: 8px 14px;
-        font-size: 13px;
-    }
-
-    #rastreamento {
-        margin-top: 6px;
-        font-size: 11px;
-    }
-
-    #orientacao {
-        padding: 12px;
-    }
-
-    #orientacao h2 {
-        font-size: 17px;
-    }
-
-    #orientacao p {
-        font-size: 13px;
-    }
-}
-
-/* ============================================= */
-/* SMARTPHONES PEQUENOS                          */
-/* ============================================= */
-
-@media screen and (max-width: 360px) {
+@media (max-width: 360px) {
 
     #painel,
     #orientacao {
@@ -384,38 +317,38 @@ button:focus-visible {
     }
 }
 
-/* ============================================= */
-/* MODO PAISAGEM                                 */
-/* ============================================= */
+/* MODO PAISAGEM */
 
-@media screen and (orientation: landscape)
-    and (max-height: 500px) {
+@media (orientation: landscape)
+       and (max-height: 500px) {
 
-    #painel {
-        right: auto;
+    #interface-ar {
+        flex-direction: row;
 
-        width: 40%;
-        max-width: 300px;
-
-        margin: 0;
-        padding: 8px;
+        justify-content: space-between;
+        align-items: flex-start;
     }
 
-    .cabecalho-ar h1 {
-        font-size: 18px;
+    #painel {
+        width: 42%;
+        max-width: 300px;
+
+        padding: 10px;
     }
 
     #orientacao {
-        left: auto;
+        align-self: flex-end;
 
         width: 45%;
         max-width: 340px;
 
-        max-height: 75vh;
-        max-height: 75dvh;
+        max-height: 100%;
 
-        margin: 0;
         padding: 10px;
+    }
+
+    .cabecalho-ar h1 {
+        font-size: 18px;
     }
 
     #orientacao h2 {
@@ -424,104 +357,5 @@ button:focus-visible {
 
     #orientacao p {
         font-size: 12px;
-    }
-}
-
-/* ============================================= */
-/* CORRECAO DO CABECALHO NO MODO RETRATO          */
-/* ============================================= */
-
-#interface-ar {
-    position: fixed !important;
-
-    top: 0 !important;
-    left: 0 !important;
-
-    width: 100vw !important;
-
-    height: 100vh;
-    height: 100dvh;
-
-    margin: 0 !important;
-    padding: 0 !important;
-
-    z-index: 99999 !important;
-
-    pointer-events: none;
-}
-
-/* Garante a visibilidade do painel superior */
-
-#painel {
-    position: fixed !important;
-
-    top: 10px !important;
-
-    top: calc(
-        10px + env(safe-area-inset-top, 0px)
-    ) !important;
-
-    left: 10px !important;
-    right: 10px !important;
-
-    width: auto !important;
-
-    height: auto !important;
-
-    max-width: 650px;
-
-    margin: 0 auto !important;
-
-    z-index: 100000 !important;
-
-    visibility: visible !important;
-
-    opacity: 1 !important;
-
-    pointer-events: auto;
-}
-
-/* Ajustes especificos para telefone em pe */
-
-@media screen and (orientation: portrait) {
-
-    #painel {
-        display: block !important;
-
-        padding: 10px 12px;
-
-        max-width: none;
-    }
-
-    .cabecalho-ar {
-        display: flex;
-
-        align-items: center;
-        justify-content: space-between;
-    }
-
-    .cabecalho-ar h1 {
-        font-size: 21px;
-    }
-
-    #rastreamento {
-        margin-top: 8px;
-        font-size: 12px;
-    }
-}
-
-/* Mantem o painel compacto na horizontal */
-
-@media screen and (orientation: landscape)
-    and (max-height: 500px) {
-
-    #painel {
-        right: auto !important;
-
-        width: 40% !important;
-
-        max-width: 300px;
-
-        margin: 0 !important;
     }
 }
