@@ -5,7 +5,7 @@ const ForensicAR = {
 
     nome: "ForensicAR",
 
-    versao: "0.2.0",
+    versao: "0.3.0",
 
     ambiente: "Desenvolvimento",
 
