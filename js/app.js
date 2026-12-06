@@ -1,17 +1,69 @@
 
-const marcador = document.getElementById("marcador-hiro");
-const status = document.getElementById("status");
+"use strict";
 
-marcador.addEventListener("markerFound", function () {
-    console.log("[ForensicAR] Marcador identificado.");
+const ForensicAR = {
 
-    status.textContent = "Marcador identificado!";
-    status.style.color = "#00ff88";
-});
+    nome: "ForensicAR",
 
-marcador.addEventListener("markerLost", function () {
-    console.log("[ForensicAR] Marcador perdido.");
+    versao: "0.2.0",
 
-    status.textContent = "Aguardando marcador...";
-    status.style.color = "#ffffff";
-});
+    ambiente: "Desenvolvimento",
+
+    autor: "Marcos André Silva Feitosa",
+
+    instituicao: "Instituto Federal de Brasília",
+
+    metodologia: "Design Science Research",
+
+    inicializar() {
+
+        console.log(
+            `[${this.nome}] Sistema inicializado.`
+        );
+
+        console.log(
+            `[${this.nome}] Versão: ${this.versao}`
+        );
+
+        console.log(
+            `[${this.nome}] Ambiente: ${this.ambiente}`
+        );
+
+        this.atualizarVersao();
+
+        this.verificarContextoSeguro();
+    },
+
+    atualizarVersao() {
+
+        const elemento = document.getElementById(
+            "versao"
+        );
+
+        if (elemento) {
+            elemento.textContent = `v${this.versao}`;
+        }
+    },
+
+    verificarContextoSeguro() {
+
+        if (window.isSecureContext) {
+
+            console.log(
+                "[ForensicAR] Contexto seguro disponível."
+            );
+
+        } else {
+
+            console.warn(
+                "[ForensicAR] Contexto inseguro. " +
+                "O acesso à câmera poderá ser bloqueado."
+            );
+        }
+    }
+};
+
+document.addEventListener(
+    "DOMContentLoaded",
+    () => ForensicAR.inicializar()
+);

@@ -1,0 +1,62 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+#painel {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    z-index: 1000;
+
+    padding: 15px;
+    border-radius: 10px;
+
+    background-color: rgba(10, 20, 35, 0.90);
+    color: white;
+
+    text-align: center;
+}
+
+#painel h1 {
+    margin: 0;
+    font-size: 24px;
+    color: #00aaff;
+}
+
+#status {
+    margin: 10px 0 0;
+    font-size: 14px;
+}
+
+.botao-voltar {
+    display: inline-block;
+
+    margin-top: 12px;
+    padding: 10px 20px;
+
+    background: #0369a1;
+    color: white;
+
+    border-radius: 8px;
+
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.botao-voltar:hover {
+    background: #075985;
+}
+
+.botao-voltar:focus-visible {
+    outline: 3px solid #38bdf8;
+    outline-offset: 3px;
+}
