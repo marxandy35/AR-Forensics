@@ -1,12 +1,17 @@
 
-:root {
+/* ============================================= */
+/* FORENSICAR - REALIDADE AUMENTADA RESPONSIVA     */
+/* Versao 0.5.1                                 */
+/* ============================================= */
 
+:root {
     --fundo: #0b1220;
     --primaria: #38bdf8;
     --texto: #f1f5f9;
     --secundario: #94a3b8;
     --sucesso: #22c55e;
     --alerta: #f59e0b;
+    --borda: #334155;
 }
 
 * {
@@ -17,57 +22,125 @@
     display: none !important;
 }
 
-body {
+/* ============================================= */
+/* DOCUMENTO                                     */
+/* ============================================= */
+
+html {
+    width: 100%;
+    height: 100%;
 
     margin: 0;
+    padding: 0;
+
     overflow: hidden;
 
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden;
+
+    background: #000;
+
     font-family: Arial, Helvetica, sans-serif;
+
     color: var(--texto);
 }
 
-/* Painel superior */
+/* ============================================= */
+/* CAMADA DA INTERFACE                            */
+/* ============================================= */
 
-#painel {
-
+#interface-ar {
     position: fixed;
 
-    top: 15px;
-    left: 15px;
-    right: 15px;
+    inset: 0;
 
-    z-index: 1000;
+    width: 100%;
 
-    padding: 15px;
+    height: 100vh;
+    height: 100dvh;
+
+    z-index: 10000;
+
+    pointer-events: none;
+
+    overflow: hidden;
+}
+
+/* ============================================= */
+/* PAINEL SUPERIOR                               */
+/* ============================================= */
+
+#painel {
+    position: absolute;
+
+    top: max(
+        10px,
+        env(safe-area-inset-top, 0px)
+    );
+
+    left: max(
+        10px,
+        env(safe-area-inset-left, 0px)
+    );
+
+    right: max(
+        10px,
+        env(safe-area-inset-right, 0px)
+    );
+
+    width: auto;
+    max-width: 650px;
+
+    margin: 0 auto;
+    padding: 12px;
 
     background: rgba(11, 18, 32, 0.94);
 
-    border: 1px solid #334155;
+    border: 1px solid var(--borda);
     border-radius: 12px;
+
+    pointer-events: auto;
 }
 
 .cabecalho-ar {
-
     display: flex;
+
     align-items: center;
     justify-content: space-between;
+
+    gap: 10px;
 }
 
 .cabecalho-ar h1 {
+    min-width: 0;
 
     margin: 0;
 
-    font-size: 25px;
+    font-size: clamp(18px, 5vw, 25px);
+    line-height: 1.2;
 }
 
 .cabecalho-ar h1 span {
-
     color: var(--primaria);
 }
 
 .botao-voltar {
+    display: flex;
 
-    padding: 9px 18px;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    min-height: 44px;
+
+    padding: 8px 16px;
 
     color: white;
     background: #334155;
@@ -78,100 +151,137 @@ body {
     font-size: 14px;
 }
 
-/* Estado de rastreamento */
+/* ============================================= */
+/* ESTADO DE RASTREAMENTO                        */
+/* ============================================= */
 
 #rastreamento {
-
     display: flex;
+
     align-items: center;
 
     gap: 8px;
-    margin-top: 15px;
+    margin-top: 8px;
 
-    font-size: 13px;
+    font-size: 12px;
+
     color: var(--secundario);
 }
 
 .indicador {
+    width: 9px;
+    height: 9px;
 
-    width: 11px;
-    height: 11px;
+    flex-shrink: 0;
 
     background: var(--secundario);
 
     border-radius: 50%;
 }
 
-#rastreamento[data-estado="identificado"] {
+#status {
+    min-width: 0;
 
+    overflow-wrap: anywhere;
+
+    line-height: 1.4;
+}
+
+#rastreamento[data-estado="identificado"] {
     color: var(--sucesso);
 }
 
 #rastreamento[data-estado="identificado"] .indicador {
-
     background: var(--sucesso);
 }
 
 #rastreamento[data-estado="perdido"] {
-
     color: var(--alerta);
 }
 
 #rastreamento[data-estado="perdido"] .indicador {
-
     background: var(--alerta);
 }
 
-/* Painel inferior */
+/* ============================================= */
+/* PAINEL INFERIOR                               */
+/* ============================================= */
 
 #orientacao {
-
-    position: fixed;
+    position: absolute;
 
     bottom: max(
-        15px,
-        env(safe-area-inset-bottom)
+        10px,
+        env(safe-area-inset-bottom, 0px)
     );
 
-    left: 15px;
-    right: 15px;
+    left: max(
+        10px,
+        env(safe-area-inset-left, 0px)
+    );
 
-    z-index: 1000;
+    right: max(
+        10px,
+        env(safe-area-inset-right, 0px)
+    );
 
+    width: auto;
     max-width: 650px;
-    margin: auto;
 
-    padding: 20px;
+    max-height: 35vh;
+    max-height: 35dvh;
+
+    margin: 0 auto;
+    padding: 14px;
 
     background: rgba(11, 18, 32, 0.94);
 
-    border: 1px solid #334155;
+    border: 1px solid var(--borda);
     border-radius: 12px;
+
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+
+    overscroll-behavior: contain;
+
+    -webkit-overflow-scrolling: touch;
+
+    pointer-events: auto;
 }
 
 #orientacao h2 {
+    margin: 0 0 8px;
 
-    margin: 0 0 10px;
+    font-size: clamp(16px, 4vw, 20px);
 
-    font-size: 20px;
+    line-height: 1.3;
+
     color: var(--primaria);
 }
 
 #orientacao p {
-
-    margin: 0 0 15px;
+    margin: 0 0 10px;
 
     color: #cbd5e1;
 
+    font-size: 13px;
     line-height: 1.5;
-    font-size: 14px;
 }
 
+/* ============================================= */
+/* BOTOES                                        */
+/* ============================================= */
+
 .botao-principal {
+    display: flex;
 
-    display: block;
+    align-items: center;
+    justify-content: center;
 
-    padding: 14px;
+    width: 100%;
+    min-height: 44px;
+
+    padding: 10px;
 
     background: #0369a1;
     color: white;
@@ -180,240 +290,56 @@ body {
 
     text-decoration: none;
     text-align: center;
+
+    font-size: 14px;
     font-weight: bold;
 }
 
 #botao-limpar {
+    display: block;
 
     width: 100%;
+    min-height: 44px;
 
-    margin-top: 10px;
-    padding: 10px;
+    margin-top: 8px;
+    padding: 8px;
 
     background: transparent;
+
     color: var(--secundario);
 
-    border: 1px solid #334155;
+    border: 1px solid var(--borda);
     border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
 
     cursor: pointer;
 }
 
 a:focus-visible,
 button:focus-visible {
-
     outline: 3px solid var(--primaria);
     outline-offset: 3px;
 }
 
-@media (max-height: 500px) {
-
-    #painel {
-
-        top: 5px;
-        padding: 10px;
-    }
-
-    #orientacao {
-
-        bottom: 5px;
-        padding: 10px;
-    }
-
-    #orientacao h2 {
-
-        font-size: 16px;
-    }
-
-    #orientacao p {
-
-        font-size: 12px;
-        margin-bottom: 8px;
-    }
-
-}
-
-/* ======================================= */
-/* REALIDADE AUMENTADA RESPONSIVA           */
-/* ======================================= */
-
-html {
-    width: 100%;
-    height: 100%;
-
-    -webkit-text-size-adjust: 100%;
-
-    overflow: hidden;
-}
-
-body {
-    width: 100%;
-
-    height: 100vh;
-    height: 100dvh;
-
-    margin: 0;
-    padding: 0;
-
-    overflow: hidden;
-
-    overscroll-behavior: none;
-}
-
-/* Painel superior */
-
-#painel {
-    top: max(
-        12px,
-        env(safe-area-inset-top, 0px)
-    );
-
-    left: max(
-        12px,
-        env(safe-area-inset-left, 0px)
-    );
-
-    right: max(
-        12px,
-        env(safe-area-inset-right, 0px)
-    );
-
-    overflow-wrap: break-word;
-}
-
-/* Painel inferior */
-
-#orientacao {
-    bottom: max(
-        12px,
-        env(safe-area-inset-bottom, 0px)
-    );
-
-    left: max(
-        12px,
-        env(safe-area-inset-left, 0px)
-    );
-
-    right: max(
-        12px,
-        env(safe-area-inset-right, 0px)
-    );
-
-    max-height: 38vh;
-    max-height: 38dvh;
-
-    overflow-y: auto;
-    overflow-wrap: break-word;
-
-    overscroll-behavior: contain;
-
-    -webkit-overflow-scrolling: touch;
-}
-
-.indicador {
-    flex-shrink: 0;
-}
-
-#status {
-    min-width: 0;
-}
-
-.botao-voltar {
-    flex-shrink: 0;
-}
-
-#botao-checklist,
-#botao-limpar {
-    min-height: 44px;
-}
-
-/* ======================================= */
-/* SMARTPHONE NA VERTICAL                  */
-/* ======================================= */
+/* ============================================= */
+/* SMARTPHONES                                   */
+/* ============================================= */
 
 @media screen and (max-width: 600px) {
 
     #painel {
-        padding: 10px 12px;
-        border-radius: 10px;
-    }
-
-    .cabecalho-ar {
-        gap: 10px;
+        padding: 9px 12px;
     }
 
     .cabecalho-ar h1 {
-        font-size: 22px;
+        font-size: 21px;
     }
 
     .botao-voltar {
-        padding: 10px 14px;
+        padding: 8px 14px;
         font-size: 13px;
-    }
-
-    #rastreamento {
-        margin-top: 10px;
-        font-size: 12px;
-    }
-
-    #orientacao {
-        padding: 14px;
-
-        max-height: 35vh;
-        max-height: 35dvh;
-
-        border-radius: 10px;
-    }
-
-    #orientacao h2 {
-        font-size: 18px;
-        margin-bottom: 8px;
-    }
-
-    #orientacao p {
-        font-size: 13px;
-        line-height: 1.5;
-        margin-bottom: 12px;
-    }
-
-    #botao-checklist {
-        font-size: 14px;
-        padding: 12px;
-    }
-
-    #botao-limpar {
-        margin-top: 8px;
-        padding: 10px;
-
-        font-size: 12px;
-    }
-}
-
-/* ======================================= */
-/* SMARTPHONE NA HORIZONTAL                */
-/* ======================================= */
-
-@media screen and (orientation: landscape)
-    and (max-height: 500px) {
-
-    #painel {
-        top: max(
-            6px,
-            env(safe-area-inset-top, 0px)
-        );
-
-        padding: 8px 12px;
-
-        max-width: 320px;
-        right: auto;
-    }
-
-    .cabecalho-ar h1 {
-        font-size: 18px;
-    }
-
-    .botao-voltar {
-        padding: 8px 12px;
     }
 
     #rastreamento {
@@ -422,26 +348,31 @@ body {
     }
 
     #orientacao {
-
-        left: auto;
-
-        right: max(
-            8px,
-            env(safe-area-inset-right, 0px)
-        );
-
-        bottom: max(
-            8px,
-            env(safe-area-inset-bottom, 0px)
-        );
-
-        width: 40%;
-        max-width: 340px;
-
-        max-height: 85vh;
-        max-height: 85dvh;
-
         padding: 12px;
+    }
+
+    #orientacao h2 {
+        font-size: 17px;
+    }
+
+    #orientacao p {
+        font-size: 13px;
+    }
+}
+
+/* ============================================= */
+/* SMARTPHONES PEQUENOS                          */
+/* ============================================= */
+
+@media screen and (max-width: 360px) {
+
+    #painel,
+    #orientacao {
+        padding: 10px;
+    }
+
+    .cabecalho-ar h1 {
+        font-size: 19px;
     }
 
     #orientacao h2 {
@@ -450,27 +381,48 @@ body {
 
     #orientacao p {
         font-size: 12px;
-        line-height: 1.4;
     }
-
-    #botao-checklist {
-        font-size: 12px;
-    }
-
 }
 
-/* Telas horizontais excepcionalmente estreitas */
+/* ============================================= */
+/* MODO PAISAGEM                                 */
+/* ============================================= */
 
 @media screen and (orientation: landscape)
-    and (max-width: 600px)
     and (max-height: 500px) {
 
     #painel {
-        width: 45%;
-        max-width: none;
+        right: auto;
+
+        width: 40%;
+        max-width: 300px;
+
+        margin: 0;
+        padding: 8px;
+    }
+
+    .cabecalho-ar h1 {
+        font-size: 18px;
     }
 
     #orientacao {
-        width: 48%;
+        left: auto;
+
+        width: 45%;
+        max-width: 340px;
+
+        max-height: 75vh;
+        max-height: 75dvh;
+
+        margin: 0;
+        padding: 10px;
+    }
+
+    #orientacao h2 {
+        font-size: 16px;
+    }
+
+    #orientacao p {
+        font-size: 12px;
     }
 }
