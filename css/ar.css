@@ -1,10 +1,11 @@
 
-/* ========================================= */
-/* FORENSICAR - INTERFACE AR RESPONSIVA       */
-/* Revisao 0.5.1.3                           */
-/* ========================================= */
+/* ============================================= */
+/* FORENSICAR - INTERFACE AR RESPONSIVA           */
+/* Revisao 0.5.1.4                              */
+/* ============================================= */
 
 :root {
+
     --fundo: #0b1220;
     --primaria: #38bdf8;
     --texto: #f1f5f9;
@@ -12,20 +13,28 @@
     --sucesso: #22c55e;
     --alerta: #f59e0b;
     --borda: #334155;
+
 }
 
 * {
+
     box-sizing: border-box;
+
 }
 
 [hidden] {
+
     display: none !important;
+
 }
 
-/* DOCUMENTO */
+/* ============================================= */
+/* DOCUMENTO                                     */
+/* ============================================= */
 
 html,
 body {
+
     margin: 0;
     padding: 0;
 
@@ -38,23 +47,30 @@ body {
     color: var(--texto);
 
     -webkit-text-size-adjust: 100%;
+
 }
 
-/* CAMADA DA INTERFACE */
+/* ============================================= */
+/* CAMADA DA INTERFACE                            */
+/* ============================================= */
 
 #interface-ar {
+
     position: fixed;
 
     top: 0;
     left: 0;
 
     width: var(--largura-tela, 100vw);
+
     height: var(--altura-tela, 100vh);
 
     display: flex;
+
     flex-direction: column;
 
     align-items: center;
+
     justify-content: space-between;
 
     gap: 10px;
@@ -84,137 +100,188 @@ body {
     pointer-events: none;
 
     overflow: hidden;
+
 }
 
-/* PAINEIS */
+/* ============================================= */
+/* PAINEIS                                       */
+/* ============================================= */
 
 #painel,
 #orientacao {
+
     position: relative;
 
     width: 100%;
+
     max-width: 650px;
+
     min-width: 0;
 
     margin: 0;
+
     padding: 12px;
 
     background: rgba(11, 18, 32, 0.94);
 
     border: 1px solid var(--borda);
+
     border-radius: 10px;
 
     pointer-events: auto;
 
     overflow-wrap: break-word;
+
 }
 
-/* PAINEL SUPERIOR */
+/* ============================================= */
+/* PAINEL SUPERIOR                               */
+/* ============================================= */
 
 #painel {
+
     flex-shrink: 0;
+
 }
 
 .cabecalho-ar {
+
     display: flex;
 
     align-items: center;
+
     justify-content: space-between;
 
     gap: 10px;
+
 }
 
 .cabecalho-ar h1 {
+
     min-width: 0;
 
     margin: 0;
 
     font-size: 22px;
+
     line-height: 1.2;
+
 }
 
 .cabecalho-ar h1 span {
+
     color: var(--primaria);
+
 }
 
 .botao-voltar {
+
     display: flex;
 
     align-items: center;
+
     justify-content: center;
 
     flex-shrink: 0;
 
     min-width: 55px;
+
     min-height: 44px;
 
     padding: 8px 14px;
 
     color: #ffffff;
+
     background: #334155;
 
     border-radius: 7px;
 
     text-decoration: none;
+
     font-size: 14px;
+
 }
 
-/* RASTREAMENTO */
+/* ============================================= */
+/* RASTREAMENTO                                  */
+/* ============================================= */
 
 #rastreamento {
+
     display: flex;
+
     align-items: center;
 
     gap: 8px;
+
     margin-top: 8px;
 
     font-size: 12px;
+
     color: var(--secundario);
+
 }
 
 .indicador {
+
     flex-shrink: 0;
 
     width: 9px;
+
     height: 9px;
 
     background: var(--secundario);
 
     border-radius: 50%;
+
 }
 
 #status {
+
     min-width: 0;
 
     line-height: 1.4;
 
     overflow-wrap: anywhere;
+
 }
 
 #rastreamento[data-estado="identificado"] {
+
     color: var(--sucesso);
+
 }
 
 #rastreamento[data-estado="identificado"]
 .indicador {
+
     background: var(--sucesso);
+
 }
 
 #rastreamento[data-estado="perdido"] {
+
     color: var(--alerta);
+
 }
 
 #rastreamento[data-estado="perdido"]
 .indicador {
+
     background: var(--alerta);
+
 }
 
-/* PAINEL INFERIOR */
+/* ============================================= */
+/* PAINEL INFERIOR                               */
+/* ============================================= */
 
 #orientacao {
+
     flex-shrink: 1;
 
     min-height: 0;
+
     max-height: 40%;
 
     overflow-y: auto;
@@ -222,58 +289,77 @@ body {
     overscroll-behavior: contain;
 
     -webkit-overflow-scrolling: touch;
+
 }
 
 #orientacao h2 {
+
     margin: 0 0 8px;
 
     color: var(--primaria);
 
     font-size: 18px;
+
     line-height: 1.3;
+
 }
 
 #orientacao p {
+
     margin: 0 0 10px;
 
     color: #cbd5e1;
 
     font-size: 13px;
+
     line-height: 1.5;
+
 }
 
-/* BOTOES */
+/* ============================================= */
+/* BOTOES                                        */
+/* ============================================= */
 
 .botao-principal {
+
     display: flex;
 
     align-items: center;
+
     justify-content: center;
 
     width: 100%;
+
     min-height: 44px;
 
     padding: 10px;
 
     background: #0369a1;
+
     color: #ffffff;
 
     border-radius: 8px;
 
     text-decoration: none;
+
     text-align: center;
 
     font-size: 14px;
+
     font-weight: bold;
+
 }
 
 #botao-limpar {
+
     display: block;
 
     width: 100%;
+
     min-height: 44px;
 
     margin-top: 8px;
+
     padding: 8px;
 
     background: transparent;
@@ -281,81 +367,197 @@ body {
     color: var(--secundario);
 
     border: 1px solid var(--borda);
+
     border-radius: 8px;
 
     font-family: inherit;
+
     font-size: 13px;
 
     cursor: pointer;
+
 }
 
 a:focus-visible,
 button:focus-visible {
+
     outline: 3px solid var(--primaria);
+
     outline-offset: 3px;
+
 }
 
-/* TELAS PEQUENAS */
+/* ============================================= */
+/* ENQUADRAMENTO PROPORCIONAL DA CAMERA           */
+/* ============================================= */
 
-@media (max-width: 360px) {
+/*
+ * O dimensionamento somente será aplicado depois
+ * que o JavaScript identificar as dimensões reais
+ * do vídeo.
+ *
+ * O vídeo e a cena devem apresentar a mesma
+ * proporção e ocupar a mesma área.
+ */
+
+html.camera-ajustada #arjs-video {
+
+    position: fixed !important;
+
+    width: var(--camera-largura) !important;
+
+    height: var(--camera-altura) !important;
+
+    left: var(--camera-esquerda) !important;
+
+    top: var(--camera-topo) !important;
+
+    right: auto !important;
+
+    bottom: auto !important;
+
+    margin: 0 !important;
+
+    object-fit: contain !important;
+
+    pointer-events: none;
+
+}
+
+/* CENA DE REALIDADE AUMENTADA */
+
+html.camera-ajustada #cena-ar {
+
+    position: fixed !important;
+
+    width: var(--camera-largura) !important;
+
+    height: var(--camera-altura) !important;
+
+    left: var(--camera-esquerda) !important;
+
+    top: var(--camera-topo) !important;
+
+    right: auto !important;
+
+    bottom: auto !important;
+
+    margin: 0 !important;
+
+    background: transparent !important;
+
+}
+
+/* CANVAS DOS MODELOS TRIDIMENSIONAIS */
+
+html.camera-ajustada #cena-ar canvas.a-canvas {
+
+    position: absolute !important;
+
+    width: 100% !important;
+
+    height: 100% !important;
+
+    top: 0 !important;
+
+    left: 0 !important;
+
+    margin: 0 !important;
+
+    background: transparent !important;
+
+}
+
+/* ============================================= */
+/* TELAS PEQUENAS                                */
+/* ============================================= */
+
+@media screen and (max-width: 360px) {
 
     #painel,
     #orientacao {
+
         padding: 10px;
+
     }
 
     .cabecalho-ar h1 {
+
         font-size: 19px;
+
     }
 
     #orientacao h2 {
+
         font-size: 16px;
+
     }
 
     #orientacao p {
+
         font-size: 12px;
+
     }
+
 }
 
-/* MODO PAISAGEM */
+/* ============================================= */
+/* MODO PAISAGEM                                 */
+/* ============================================= */
 
-@media (orientation: landscape)
-       and (max-height: 500px) {
+@media screen and (orientation: landscape)
+    and (max-height: 500px) {
 
     #interface-ar {
+
         flex-direction: row;
 
         justify-content: space-between;
+
         align-items: flex-start;
+
     }
 
     #painel {
+
         width: 42%;
+
         max-width: 300px;
 
         padding: 10px;
+
     }
 
     #orientacao {
+
         align-self: flex-end;
 
         width: 45%;
+
         max-width: 340px;
 
         max-height: 100%;
 
         padding: 10px;
+
     }
 
     .cabecalho-ar h1 {
+
         font-size: 18px;
+
     }
 
     #orientacao h2 {
+
         font-size: 16px;
+
     }
 
     #orientacao p {
+
         font-size: 12px;
+
     }
+
 }

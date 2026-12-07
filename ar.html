@@ -11,8 +11,10 @@
                    initial-scale=1.0,
                    viewport-fit=cover">
 
-    <meta name="theme-color"
-          content="#0b1220">
+    <meta name="theme-color" content="#0b1220">
+
+    <meta name="description"
+          content="ForensicAR - Realidade aumentada aplicada à coleta de evidências digitais">
 
     <title>ForensicAR - Realidade Aumentada</title>
 
@@ -29,7 +31,7 @@
     <!-- CSS -->
 
     <link rel="stylesheet"
-          href="css/ar.css?v=0.5.1.3">
+          href="css/ar.css?v=0.5.1.4">
 
     <link rel="icon"
           type="image/x-icon"
@@ -123,14 +125,23 @@
 
     <a-scene
 
+        id="cena-ar"
+
         embedded
 
         vr-mode-ui="enabled: false"
 
         renderer="antialias: true;
-                  alpha: true"
+                  alpha: true;
+                  precision: mediump"
 
         arjs="sourceType: webcam;
+              sourceWidth: 640;
+              sourceHeight: 480;
+              displayWidth: 640;
+              displayHeight: 480;
+              canvasWidth: 640;
+              canvasHeight: 480;
               debugUIEnabled: false;
               patternRatio: 0.50;">
 
@@ -223,6 +234,25 @@
                 scale="0.8 0.8 0.8">
 
             </a-entity>
+
+            <!-- CUBO DE DIAGNOSTICO -->
+            <!-- Visivel somente no modo de teste -->
+
+            <a-box
+
+                id="teste-renderizacao"
+
+                position="0 0.5 0"
+
+                scale="0.3 0.3 0.3"
+
+                color="#ff0000"
+
+                material="shader: flat"
+
+                visible="false">
+
+            </a-box>
 
         </a-marker>
 
@@ -356,7 +386,17 @@
         <!-- CAMERA                              -->
         <!-- =================================== -->
 
-        <a-entity camera></a-entity>
+        <a-entity
+
+            id="camera-virtual"
+
+            camera
+
+            look-controls="enabled: false"
+
+            wasd-controls="enabled: false">
+
+        </a-entity>
 
     </a-scene>
 
@@ -369,6 +409,8 @@
     <script src="js/ar.js"></script>
 
     <script src="js/responsive-ar.js?v=0.5.1.3"></script>
+
+    <script src="js/camera-ar.js?v=0.5.1.4"></script>
 
 </body>
 
